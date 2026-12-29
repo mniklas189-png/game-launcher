@@ -1,0 +1,49 @@
+{
+  "accounts": ["mniklas189-png"],
+  "games": [
+    {
+      "id": "how-could-it-be-you", "title": "How Could It Be You", "repo": "mniklas189-png/how-could-it-be-you",
+      "about": "Vier bis acht Leute auf einer Forschungsstation im tiefen All. Einer davon ist der Shifter und trägt die Gesichter seiner Opfer.",
+      "tags": ["Social Deduction", "Horror", "4–8 Spieler"], "format": "hciby",
+      "exec": { "linux": "HowCouldItBeYou.sh" }, "art": "how-could-it-be-you.jpg"
+    },
+    {
+      "id": "ball-bath", "title": "Ball Bath", "repo": "mniklas189-png/ball-bath-game",
+      "about": "Leere ein Bällebad mit rund 195.000 Bällen: erst mit den Händen, dann mit Staubsaugern, Robotern, Fahrzeugen und einer ganzen Fabrik.",
+      "tags": ["Incremental", "1–4 Spieler", "Online-Koop"], "art": "ball-bath.jpg"
+    },
+    {
+      "id": "vector-rush", "title": "Vector Rush", "repo": "mniklas189-png/parkour-pvp", "web": "https://mniklas189-png.github.io/parkour-pvp/",
+      "about": "Schneller Parkour-Shooter im Browser. Wandläufe, Slides, Battle Royale mit bis zu 25 Leuten, Duelle und Zeitrennen.",
+      "tags": ["FPS", "Online-PvP", "Browser"], "art": "vector-rush.jpg"
+    },
+    {
+      "id": "static-below", "title": "Static Below", "repo": "mniklas189-png/static-below-releases",
+      "about": "Zwei Techniker, eine tote Relaisstation, ein Sturm um 02:13 Uhr und eine Sprechanlage, die schon weiß, was ihr sagen werdet.",
+      "tags": ["Horror", "Koop zu zweit"], "asset": "^StaticBelow-.*win64\\.zip$", "windowsOnly": true,
+      "exec": { "win32": "StaticBelow.exe" }, "art": "static-below.jpg"
+    },
+    {
+      "id": "vibe-dev-tycoon", "title": "Vibe Dev Tycoon", "repo": "mniklas189-png/vibe-dev-tycoon", "web": "https://mniklas189-png.github.io/vibe-dev-tycoon/",
+      "about": "Idle-Tycoon über ein winziges Spielestudio. Veröffentlichen oder testen? Verkaufen oder behalten?",
+      "tags": ["Idle", "Tycoon", "Browser"], "art": "vibe-dev-tycoon.jpg"
+    },
+    {
+      "id": "duty-of-care", "title": "Duty of Care", "repo": "mniklas189-png/duty-of-care-releases",
+      "about": "Taktische Polizeieinsätze: Häuser räumen, Geiseln schützen und nur schießen, wenn es sein muss.",
+      "tags": ["Taktik-Shooter", "Einsätze"], "art": "duty-of-care.jpg"
+    },
+    {
+      "id": "greyline", "title": "Greyline", "repo": "betterplayer1234f-boop/Greyline",
+      "about": "Ein Zug mit 116 Menschen steht vor dem Westtunnel, und der Stellwerker antwortet nicht mehr. Folge der Strecke und bring die Fahrgäste raus.",
+      "tags": ["Story-Shooter", "Koop"], "format": "greyline", "platforms": ["linux"],
+      "exec": { "linux": "Greyline.sh" }, "adopt": { "ini": "$CONFIG/greyline-launcher/settings.ini", "key": "InstallFolder" }, "art": "greyline.jpg"
+    },
+    {
+      "id": "ashline", "title": "ASHLINE", "repo": "betterplayer1234f-boop/ashline",
+      "about": "Koop-Kriegsshooter um die Stadt Karsk. Einsätze, Wellen, Hausdurchsuchungen und die Backrooms.",
+      "tags": ["Shooter", "1–4 Spieler", "Beta"], "format": "ashline", "platforms": ["linux"],
+      "exec": { "linux": "Ashline.sh" }, "adopt": { "dir": "~/Games/ASHLINE/game" }
+    }
+  ]
+}

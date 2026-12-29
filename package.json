@@ -1,0 +1,71 @@
+{
+  "name": "game-launcher",
+  "productName": "Game Launcher",
+  "version": "1.0.0",
+  "description": "Installiert, aktualisiert und startet alle meine Spiele von GitHub",
+  "main": "src/main.js",
+  "private": true,
+  "author": "mniklas189-png",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "tar": "^8.2.3",
+    "xz-decompress": "^0.2.3",
+    "yauzl": "^3.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mniklas189-png/game-launcher.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/launcher.test.js",
+    "list": "node src/cli.js list",
+    "build:linux": "electron-builder --linux --publish never",
+    "build:windows": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "io.github.mniklas189png.gamelauncher",
+    "productName": "Game Launcher",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "GameLauncher-${os}.${ext}",
+    "publish": {
+      "provider": "github",
+      "owner": "mniklas189-png",
+      "repo": "game-launcher"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "assets/icon.png",
+      "executableName": "game-launcher",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
+    }
+  },
+  "desktopName": "game-launcher.desktop"
+}

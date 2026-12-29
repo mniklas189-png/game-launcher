@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' file:">
+  <title>Game Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Spiele">
+    <div id="list"></div>
+    <div class="foot">
+      <button id="update-all" class="line" hidden></button>
+      <button id="restart" class="line" hidden></button>
+      <button id="refresh" class="line"></button>
+      <button id="open-settings" class="line">Einstellungen</button>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">Einstellungen</h2>
+    <label class="check"><input type="checkbox" id="auto"><span>Spiele automatisch aktualisieren<small>Beim Start und alle 30 Minuten. Laufende Spiele werden nicht angefasst.</small></span></label>
+    <label class="check"><input type="checkbox" id="login"><span>GitHub-Login dieses Computers verwenden<small>Nur nötig für private Spiele. Nutzt das Programm „gh“, falls es angemeldet ist.</small></span></label>
+    <section>
+      <h3>Ordner für neue Spiele</h3>
+      <div class="row"><code id="library"></code><button id="pick" class="quiet">Ändern</button></div>
+    </section>
+    <section>
+      <h3>Spiel hinzufügen</h3>
+      <p>Neue Spiele aus deinem Konto erscheinen von selbst. Spiele von anderen fügst du hier hinzu.</p>
+      <form id="add" class="row"><input id="repo" type="text" placeholder="name/mein-spiel" aria-label="GitHub-Repo" spellcheck="false" autocomplete="off"><button class="quiet">Hinzufügen</button></form>
+      <p id="add-error" class="bad" role="alert"></p>
+      <ul id="others"></ul>
+    </section>
+    <section id="hidden-box"><h3>Ausgeblendet</h3><ul id="hidden"></ul></section>
+    <div class="end"><span id="ver"></span><button id="close" class="primary">Fertig</button></div>
+  </dialog>
+
+  <dialog id="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title"></h2><p id="ask-text"></p>
+    <div class="end"><button id="ask-no" class="quiet">Abbrechen</button><button id="ask-yes" class="primary"></button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
