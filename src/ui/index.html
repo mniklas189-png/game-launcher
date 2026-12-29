@@ -7,28 +7,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav aria-label="Spiele">
-    <div id="list"></div>
-    <div class="foot">
-      <button id="update-all" class="line" hidden></button>
-      <button id="restart" class="line" hidden></button>
-      <button id="refresh" class="line"></button>
-      <button id="open-settings" class="line">Einstellungen</button>
+  <header>
+    <div class="tabs" role="tablist" aria-label="Bereich"><button role="tab" data-kind="game"></button><button role="tab" data-kind="app"></button></div>
+    <button id="update-all" class="pill" hidden></button>
+    <button id="restart" class="pill" hidden></button>
+    <button id="refresh" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4.5v5h5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 19.5v-5h-5"/></svg><span></span></button>
+    <button id="open-settings" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Einstellungen</span></button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="first">
+      <div id="art" aria-hidden="true"></div>
+      <div id="hero"></div>
+      <div class="shelf">
+        <button class="go prev" aria-label="Zurück blättern" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div id="list"></div>
+        <button class="go next" aria-label="Weiter blättern" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
     </div>
-  </nav>
-  <main id="main" tabindex="-1"></main>
+    <div id="info"></div>
+  </main>
   <div id="toast" role="status" aria-live="polite"></div>
 
   <dialog id="settings" aria-labelledby="settings-title">
     <h2 id="settings-title">Einstellungen</h2>
-    <label class="check"><input type="checkbox" id="auto"><span>Spiele automatisch aktualisieren<small>Beim Start und alle 30 Minuten. Laufende Spiele werden nicht angefasst.</small></span></label>
+    <label class="check"><input type="checkbox" id="auto"><span>Automatisch aktualisieren<small>Beim Start und alle 30 Minuten. Was gerade läuft, wird nicht angefasst.</small></span></label>
     <label class="check"><input type="checkbox" id="login"><span>GitHub-Login dieses Computers verwenden<small>Nur nötig für private Spiele. Nutzt das Programm „gh“, falls es angemeldet ist.</small></span></label>
     <section>
-      <h3>Ordner für neue Spiele</h3>
+      <h3>Ordner für neue Downloads</h3>
       <div class="row"><code id="library"></code><button id="pick" class="quiet">Ändern</button></div>
     </section>
     <section>
-      <h3>Spiel hinzufügen</h3>
+      <h3>Von GitHub hinzufügen</h3>
       <p>Neue Spiele aus deinem Konto erscheinen von selbst. Spiele von anderen fügst du hier hinzu.</p>
       <form id="add" class="row"><input id="repo" type="text" placeholder="name/mein-spiel" aria-label="GitHub-Repo" spellcheck="false" autocomplete="off"><button class="quiet">Hinzufügen</button></form>
       <p id="add-error" class="bad" role="alert"></p>

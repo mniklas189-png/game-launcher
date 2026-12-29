@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
 const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 const { fake, zip, sha } = require('./fake');
@@ -69,6 +70,45 @@ test('bietet sich nicht selbst an', async (t) => {
   await lib.refresh({ force: true });
   assert.equal(lib.games.size, 0);
   assert.deepEqual(lib.others.map((o) => o.repo), ['mniklas189-png/werkzeug']);
+});
+
+test('Programme: ältere Version für dieses System, Einrichtung über GitHub', async (t) => {
+  const { hub, lib } = await setup(t, { accounts: [], games: [
+    { id: 'alt', kind: 'app', title: 'Alt', repo: 'ich/alt', older: true }, { id: 'neu', title: 'Neu', repo: 'ich/neu' },
+    { id: 'exe', kind: 'app', title: 'Exe', repo: 'ich/exe', setup: ['linux'] }] });
+  for (const r of ['ich/alt', 'ich/neu']) {
+    hub.repo(r); hub.release(r, 'v1', { 'Ding-linux.zip': unity('1') }); hub.release(r, 'v2', { 'Ding-windows.zip': unity('2') });
+  }
+  hub.repo('ich/exe'); hub.release('ich/exe', 'v1', { 'Exe.exe': Buffer.from('x') });
+  await lib.refresh({ force: true });
+  const v = (id) => lib.view(lib.get(id));
+  assert.deepEqual([v('alt').status, v('alt').latest, v('alt').kind], ['missing', 'v1', 'app']);
+  assert.deepEqual([v('neu').status, v('neu').kind], ['unavailable', 'game']);
+  assert.equal(v('exe').status, 'setup');
+  await lib.enqueue('alt', 'install');
+  assert.deepEqual([v('alt').status, v('alt').version], ['ready', 'v1']);
+});
+
+test('ein vorhandenes Programm wird nur gestartet; Nachbarn im selben Ordner bleiben unberührt', { skip: process.platform !== 'linux' }, async (t) => {
+  const { hub, lib, root } = await setup(t, { accounts: [], games: [{ id: 'eins', kind: 'app', title: 'Eins', repo: 'ich/eins' }, { id: 'weg', title: 'Weg', command: '/gibt/es/nicht' }] });
+  const bin = path.join(root, 'bin'); await fsp.mkdir(bin);
+  for (const n of ['eins', 'nachbar']) { await fsp.copyFile('/bin/sh', path.join(bin, n)); await fsp.chmod(path.join(bin, n), 0o755); }
+  await fsp.writeFile(bin + '/start.sh', `#!/bin/sh\n"${bin}/eins" -c 'while :; do sleep 0.1; done'\n`);
+  const other = spawn(bin + '/nachbar', ['-c', 'while :; do sleep 0.1; done'], { stdio: 'ignore' });
+  t.after(() => other.kill('SIGKILL'));
+  lib.get('eins').command = bin + '/start.sh'; lib.settings.autoUpdate = true;
+  hub.repo('ich/eins'); hub.release('ich/eins', 'v9', { 'Eins-linux.zip': unity('9') });
+  await lib.refresh({ force: true });
+  const v = () => lib.view(lib.get('eins'));
+  assert.deepEqual([v().status, v().dir, v().canGet, v().running, lib.jobs.length], ['ready', null, false, false, 0]);
+  assert.equal(lib.view(lib.get('weg')).status, 'unavailable');
+  await assert.rejects(lib.enqueue('eins', 'uninstall'));
+  await lib.start('eins');
+  await lib.watch(); assert.equal(v().running, true);
+  await new Promise((ok) => setTimeout(ok, 200));
+  await lib.kill('eins');
+  assert.deepEqual([v().running, v().error, other.exitCode, other.signalCode], [false, null, null, null]);
+  assert.equal((await fsp.readdir(bin)).length, 3);
 });
 
 test('ein lokaler Build bleibt spielbar und unverändert, wenn ein Release erscheint', async (t) => {

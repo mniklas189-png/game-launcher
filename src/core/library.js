@@ -64,6 +64,11 @@ class Library extends EventEmitter {
 
   async installed(g) {
     if (g.web) return null;
+    if (g.command) {
+      // Ein Programm, das schon auf diesem Computer liegt: nur starten. Sein Ordner kann auch Fremdes enthalten (shared).
+      const at = expand(g.command);
+      return await exists(at) ? { dir: path.dirname(at), exec: path.basename(at), local: true, shared: true, version: null, tag: null } : null;
+    }
     if (g.external) return this.installedExternal(g);
     const home = this.home(g);
     const saved = await readJson(path.join(home, 'state.json'), null);
@@ -140,6 +145,11 @@ class Library extends EventEmitter {
       for (const a of g.release.assets) a.private = !!g.private;
       const target = this.target(g);
       g.assets = g.format || g.external ? null : target && archive.pick(g.release.assets, target, g.asset);
+      // Manche Programme erscheinen nicht für jedes System in jeder Version
+      if (g.older && target && !g.assets) for (const r of await this.gh.api(`repos/${g.repo}/releases?per_page=10`, { force }) ?? []) {
+        const found = !r.draft && !r.prerelease && archive.pick(r.assets, target, g.asset);
+        if (found) { g.release = r; g.assets = found; break; }
+      }
       if (g.format && this.supported(g)) {
         const raw = await this.manifest(g);
         g.next = raw && parse(g.format, raw);
@@ -209,6 +219,8 @@ class Library extends EventEmitter {
     let m; try { m = JSON.parse(raw); } catch { return {}; }
     if (!m || typeof m !== 'object') return {};
     const out = {};
+    if (m.kind === 'app') out.kind = 'app';
+    if (typeof m.color === 'string' && /^#[0-9a-f]{6}$/i.test(m.color)) out.color = m.color;
     if (typeof m.title === 'string') out.title = m.title.slice(0, 80);
     if (typeof m.about === 'string') out.about = m.about.slice(0, 400);
     if (Array.isArray(m.tags)) out.tags = m.tags.filter((t) => typeof t === 'string').slice(0, 4).map((t) => t.slice(0, 30));
@@ -229,23 +241,25 @@ class Library extends EventEmitter {
   view(g) {
     const job = this.jobs.find((j) => j.id === g.id);
     const s = g.state, rel = g.release;
-    const canGet = !g.external && this.supported(g) && (g.format ? !!g.next : !!g.assets);
+    const canGet = !g.external && !g.command && this.supported(g) && (g.format ? !!g.next : !!g.assets);
     const latest = g.format ? g.next?.version : rel?.tag_name;
     let status = 'missing';
     if (g.web) status = 'web';
     else if (s) status = latest && s.tag !== latest && (canGet || g.external) ? 'update' : 'ready';
     else if (g.external) status = g.canLaunchOwn ? 'missing' : 'unavailable';
     else if (canGet) status = 'missing';
+    else if (g.command) status = 'unavailable';
+    else if (rel && g.setup?.includes(this.platform)) status = 'setup';
     else if (g.error) status = 'error';
     else if (rel) status = 'unavailable';
     else status = this.checkedAt ? 'coming' : 'loading';
     let size = null;
     if (canGet && (status === 'missing' || status === 'update')) size = g.format ? blocks.cost(g.next, s?.manifest) : g.assets.reduce((n, a) => n + a.size, 0);
     return {
-      id: g.id, title: g.title, about: g.about, tags: g.tags, repo: g.repo, art: g.art ?? null, cover: g.cover ?? null, web: g.web ?? null,
+      id: g.id, kind: g.kind === 'app' ? 'app' : 'game', color: g.color ?? null, focus: g.focus ?? null, icon: g.icon ? expand(g.icon) : null, title: g.title, about: g.about, tags: g.tags, repo: g.repo, art: g.art ?? null, cover: g.cover ? expand(g.cover) : null, web: g.web ?? null,
       status, size, version: s?.version ?? null, latest: latest ?? null, error: g.error, found: !!g.found, added: !!g.added,
       releaseName: rel?.name || rel?.tag_name || null, notes: rel?.body ?? '', publishedAt: rel?.published_at ?? null, prerelease: !!rel?.prerelease,
-      local: !!s?.local, adopted: !!s?.adopted, foreign: !!g.external, dir: s?.dir ?? null, canGet,
+      local: !!s?.local, command: !!g.command, adopted: !!s?.adopted, foreign: !!g.external, dir: s && !s.shared ? s.dir : null, canGet,
       windowsOnly: !!g.windowsOnly && this.platform !== 'win32', linuxOnly: !this.supported(g) && !!g.platforms?.includes('linux'), viaWine: this.target(g) === 'win32' && this.platform !== 'win32',
       running: !!g.running, paused: !!g.paused, hidden: this.settings.hidden.includes(g.id),
       seconds: this.play[g.id]?.seconds ?? 0, lastPlayed: this.play[g.id]?.last ?? null,
@@ -363,7 +377,7 @@ class Library extends EventEmitter {
 
   // ---------------------------------------------------------------- Spielen
 
-  async running(g) { return this.children.has(g.id) || (g.state ? run.isRunning(g.state.dir, g.state.platform === 'win32') : false); }
+  async running(g) { return this.children.has(g.id) || (g.state && !g.state.shared ? run.isRunning(g.state.dir, g.state.platform === 'win32') : false); }
 
   /** Sieht nach, welche Spiele laufen, auch solche, die nicht von hier gestartet wurden. */
   async watch() {
@@ -413,7 +427,7 @@ class Library extends EventEmitter {
     const g = this.get(id);
     if (!g.state || !(await this.running(g))) return;
     if (this.children.has(id)) this.killed.add(id);
-    await run.kill(g.state.dir, g.state.platform === 'win32', this.children.get(id));
+    await run.kill(g.state.shared ? null : g.state.dir, g.state.platform === 'win32', this.children.get(id));
     await new Promise((ok) => setTimeout(ok, 400));
     await this.watch();
   }

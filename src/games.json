@@ -2,48 +2,68 @@
   "accounts": ["mniklas189-png"],
   "games": [
     {
-      "id": "how-could-it-be-you", "title": "How Could It Be You", "repo": "mniklas189-png/how-could-it-be-you",
+      "id": "how-could-it-be-you", "color": "#e89a74", "focus": "60% 30%", "title": "How Could It Be You", "repo": "mniklas189-png/how-could-it-be-you",
       "about": "Vier bis acht Leute auf einer Forschungsstation im tiefen All. Einer davon ist der Shifter und trägt die Gesichter seiner Opfer.",
       "tags": ["Social Deduction", "Horror", "4–8 Spieler"], "format": "hciby",
       "exec": { "linux": "HowCouldItBeYou.sh" }, "art": "how-could-it-be-you.jpg"
     },
     {
-      "id": "ball-bath", "title": "Ball Bath", "repo": "mniklas189-png/ball-bath-game",
+      "id": "ball-bath", "color": "#7cc6ff", "focus": "50% 40%", "title": "Ball Bath", "repo": "mniklas189-png/ball-bath-game",
       "about": "Leere ein Bällebad mit rund 195.000 Bällen: erst mit den Händen, dann mit Staubsaugern, Robotern, Fahrzeugen und einer ganzen Fabrik.",
       "tags": ["Incremental", "1–4 Spieler", "Online-Koop"], "art": "ball-bath.jpg"
     },
     {
-      "id": "vector-rush", "title": "Vector Rush", "repo": "mniklas189-png/parkour-pvp", "web": "https://mniklas189-png.github.io/parkour-pvp/",
+      "id": "vector-rush", "color": "#ff9550", "focus": "70% 25%", "title": "Vector Rush", "repo": "mniklas189-png/parkour-pvp", "web": "https://mniklas189-png.github.io/parkour-pvp/",
       "about": "Schneller Parkour-Shooter im Browser. Wandläufe, Slides, Battle Royale mit bis zu 25 Leuten, Duelle und Zeitrennen.",
       "tags": ["FPS", "Online-PvP", "Browser"], "art": "vector-rush.jpg"
     },
     {
-      "id": "static-below", "title": "Static Below", "repo": "mniklas189-png/static-below-releases",
+      "id": "static-below", "color": "#ff7a6b", "focus": "50% 40%", "title": "Static Below", "repo": "mniklas189-png/static-below-releases",
       "about": "Zwei Techniker, eine tote Relaisstation, ein Sturm um 02:13 Uhr und eine Sprechanlage, die schon weiß, was ihr sagen werdet.",
       "tags": ["Horror", "Koop zu zweit"], "asset": "^StaticBelow-.*win64\\.zip$", "windowsOnly": true,
       "exec": { "win32": "StaticBelow.exe" }, "art": "static-below.jpg"
     },
     {
-      "id": "vibe-dev-tycoon", "title": "Vibe Dev Tycoon", "repo": "mniklas189-png/vibe-dev-tycoon", "web": "https://mniklas189-png.github.io/vibe-dev-tycoon/",
+      "id": "vibe-dev-tycoon", "color": "#ffd23f", "focus": "50% 40%", "title": "Vibe Dev Tycoon", "repo": "mniklas189-png/vibe-dev-tycoon", "web": "https://mniklas189-png.github.io/vibe-dev-tycoon/",
       "about": "Idle-Tycoon über ein winziges Spielestudio. Veröffentlichen oder testen? Verkaufen oder behalten?",
       "tags": ["Idle", "Tycoon", "Browser"], "art": "vibe-dev-tycoon.jpg"
     },
     {
-      "id": "duty-of-care", "title": "Duty of Care", "repo": "mniklas189-png/duty-of-care-releases",
+      "id": "duty-of-care", "color": "#b9cdea", "focus": "50% 45%", "title": "Duty of Care", "repo": "mniklas189-png/duty-of-care-releases",
       "about": "Taktische Polizeieinsätze: Häuser räumen, Geiseln schützen und nur schießen, wenn es sein muss.",
       "tags": ["Taktik-Shooter", "Einsätze"], "art": "duty-of-care.jpg"
     },
     {
-      "id": "greyline", "title": "Greyline", "repo": "betterplayer1234f-boop/Greyline",
+      "id": "greyline", "color": "#a5cdc7", "focus": "80% 30%", "title": "Greyline", "repo": "betterplayer1234f-boop/Greyline",
       "about": "Ein Zug mit 116 Menschen steht vor dem Westtunnel, und der Stellwerker antwortet nicht mehr. Folge der Strecke und bring die Fahrgäste raus.",
       "tags": ["Story-Shooter", "Koop"], "format": "greyline", "platforms": ["linux"],
       "exec": { "linux": "Greyline.sh" }, "adopt": { "ini": "$CONFIG/greyline-launcher/settings.ini", "key": "InstallFolder" }, "art": "greyline.jpg"
     },
     {
-      "id": "ashline", "title": "ASHLINE", "repo": "betterplayer1234f-boop/ashline",
+      "id": "ashline", "color": "#f3c57f", "focus": "80% 25%", "title": "ASHLINE", "repo": "betterplayer1234f-boop/ashline",
       "about": "Koop-Kriegsshooter um die Stadt Karsk. Einsätze, Wellen, Hausdurchsuchungen und die Backrooms.",
       "tags": ["Shooter", "1–4 Spieler", "Beta"], "format": "ashline", "platforms": ["linux"],
-      "exec": { "linux": "Ashline.sh" }, "adopt": { "dir": "~/Games/ASHLINE/game" }
+      "exec": { "linux": "Ashline.sh" }, "adopt": { "dir": "~/Games/ASHLINE/game" }, "art": "ashline.jpg"
+    },
+    {
+      "id": "doomsday-trainer", "kind": "app", "color": "#e9e6df", "title": "Doomsday Trainer", "repo": "mniklas189-png/doomsday-trainer", "web": "https://mniklas189-png.github.io/doomsday-trainer/",
+      "about": "Lerne, zu jedem Datum den Wochentag im Kopf auszurechnen. Mit Stoppuhr, Rechenweg und Statistik.",
+      "tags": ["Kopfrechnen", "Browser"], "icon": "doomsday-trainer.png"
+    },
+    {
+      "id": "local-ally", "kind": "app", "color": "#9cc3ea", "title": "Local Ally", "repo": "mniklas189-png/local-ally-releases", "older": true,
+      "about": "Sprachassistent, der komplett auf deinem PC läuft. Öffnet Programme, stellt Timer, diktiert und führt eigene Befehle aus, auf Deutsch und Englisch.",
+      "tags": ["Sprachassistent", "Offline"], "exec": { "linux": "LocalAlly", "win32": "LocalAlly.exe" }, "icon": "local-ally.png"
+    },
+    {
+      "id": "veylo", "kind": "app", "color": "#7fd8ee", "title": "Veylo", "repo": "mniklas189-png/veylo-releases", "platforms": ["linux"], "setup": ["win32"],
+      "about": "Leichter, stromsparender Browser mit eingebautem Schutz vor Werbung und Trackern.",
+      "tags": ["Browser", "Werbeblocker"], "asset": "^veylo-linux-x64\\.tar\\.gz$", "exec": { "linux": "veylo" }, "icon": "veylo.png"
+    },
+    {
+      "id": "inject", "kind": "app", "color": "#b79bff", "title": "Inject", "repo": "mniklas189-png/inject-releases", "windowsOnly": true, "setup": ["win32"],
+      "about": "Client für Minecraft Java mit HUD, Effekten und vielen Modulen. Aktualisiert sich selbst, auch als Fabric-Mod erhältlich.",
+      "tags": ["Minecraft", "Client"], "icon": "inject.png"
     }
   ]
 }

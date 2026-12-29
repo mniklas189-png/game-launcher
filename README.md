@@ -1,6 +1,6 @@
 # Game Launcher
 
-Ein Launcher für alle meine Spiele auf GitHub: herunterladen, aktualisieren, reparieren, starten. Für Linux und Windows.
+Ein Launcher für alle meine Spiele und Programme auf GitHub: herunterladen, aktualisieren, reparieren, starten. Für Linux und Windows.
 
 ## Herunterladen
 
@@ -35,11 +35,12 @@ Eine `game.json` im Hauptordner des Repos:
   "about": "Ein Satz, worum es geht.",
   "tags": ["Horror", "Koop"],
   "cover": "docs/cover.jpg",
+  "color": "#ff9550",
   "exec": { "linux": "MeinSpiel.sh", "win32": "MeinSpiel.exe" }
 }
 ```
 
-Alles darin ist freiwillig. `exec` braucht es nur, wenn das falsche Programm startet. Weitere Felder: `web` (Adresse eines Browser-Spiels), `asset` (Muster für den Dateinamen), `windowsOnly`.
+Alles darin ist freiwillig. `exec` braucht es nur, wenn das falsche Programm startet. `cover` füllt das ganze Fenster, am besten quer und mindestens 1600 Pixel breit, mit dem Motiv rechts. `color` ist die Farbe der Knöpfe; nimm eine helle, die Schrift darauf ist schwarz. Weitere Felder: `kind` (`"app"` stellt es zu den Programmen), `web` (Adresse eines Browser-Spiels), `asset` (Muster für den Dateinamen), `windowsOnly`.
 
 ## Wie die Spiele aktualisiert werden
 
@@ -53,7 +54,7 @@ Downloads lassen sich anhalten und gehen später an derselben Stelle weiter. Die
 
 ## Eigene Einträge auf diesem Computer
 
-`~/.config/game-launcher/games.json` ergänzt die Liste nur hier. Sie eignet sich für private Spiele (`external`: installiert ein eigener Launcher) und für lokale Builds (`local`: ein Ordner). In derselben Umgebung liegen Einstellungen, Protokolle und Spielzeiten.
+`~/.config/game-launcher/games.json` ergänzt die Liste nur hier. Sie eignet sich für private Spiele (`external`: installiert ein eigener Launcher), für lokale Builds (`local`: ein Ordner) und für Programme, die schon auf dem Computer liegen (`command`: die Startdatei). Bild und Symbol stehen in `cover` und `icon`. In derselben Umgebung liegen Einstellungen, Protokolle und Spielzeiten.
 
 ## Entwickeln
 

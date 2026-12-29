@@ -32,6 +32,7 @@ const actions = {
     throw new Error('Es gibt noch kein Protokoll. Es entsteht beim ersten Start.');
   },
   page: (id) => { const g = lib.get(id); if (g.repo) return web(`https://github.com/${g.repo}`); },
+  download: (id) => { const g = lib.get(id); if (g.repo) return web(`https://github.com/${g.repo}/releases/latest`); },
   link: (url) => web(String(url)),
   hide: (id, on) => lib.set({ hidden: on ? [...new Set([...lib.settings.hidden, id])] : lib.settings.hidden.filter((x) => x !== id) }),
   add: (repo) => lib.add(repo),
@@ -62,7 +63,7 @@ ipcMain.handle('do', async (e, name, ...args) => {
 
 function open() {
   win = new BrowserWindow({
-    width: 1240, height: 780, minWidth: 820, minHeight: 540, show: false, backgroundColor: '#14171c', title: 'Game Launcher',
+    width: 1280, height: 820, minWidth: 820, minHeight: 560, show: false, backgroundColor: '#0f1012', title: 'Game Launcher',
     icon: path.join(__dirname, '../assets/icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });

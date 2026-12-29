@@ -77,6 +77,8 @@ const isRunning = async (dir, wine) => (await processes(dir, wine)).length > 0;
 /** Beendet ein hängendes Spiel sofort. */
 async function kill(dir, wine, pid) {
   if (process.platform === 'win32') { if (pid) execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }); return; }
+  // Ohne eigenen Ordner nur die Prozessgruppe, die von hier gestartet wurde
+  if (!dir) { if (pid) try { process.kill(-pid, 'SIGKILL'); } catch { /* schon weg */ } return; }
   for (const p of await processes(dir, wine)) try { process.kill(p, 'SIGKILL'); } catch { /* schon weg */ }
 }
 
@@ -90,7 +92,7 @@ function findWine() {
 /** Startet ein Spiel losgelöst vom Launcher. Die Ausgabe landet in `log`. */
 async function start({ dir, exec, args = [], log, wine, prefix, onExit }) {
   const file = inside(dir, exec);
-  if (!(await exists(file))) fail(`Die Startdatei fehlt: ${exec}. "Dateien prüfen" kann das reparieren.`);
+  if (!(await exists(file))) fail(`Die Startdatei fehlt: ${exec}. „Dateien prüfen“ kann das reparieren.`);
   await fsp.mkdir(path.dirname(log), { recursive: true });
   const out = await fsp.open(log, 'w');
   const env = cleanEnv();
