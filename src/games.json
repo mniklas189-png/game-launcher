@@ -13,9 +13,9 @@
       "tags": ["Incremental", "1–4 Spieler", "Online-Koop"], "art": "ball-bath.jpg"
     },
     {
-      "id": "vector-rush", "color": "#ff9550", "focus": "70% 25%", "title": "Vector Rush", "repo": "mniklas189-png/parkour-pvp", "web": "https://mniklas189-png.github.io/parkour-pvp/",
+      "id": "vector-rush", "color": "#ff9550", "focus": "82% 30%", "title": "Vector Rush", "repo": "mniklas189-png/parkour-pvp", "web": "https://mniklas189-png.github.io/parkour-pvp/",
       "about": "Schneller Parkour-Shooter im Browser. Wandläufe, Slides, Battle Royale mit bis zu 25 Leuten, Duelle und Zeitrennen.",
-      "tags": ["FPS", "Online-PvP", "Browser"], "art": "vector-rush.jpg"
+      "tags": ["FPS", "Online-PvP", "Browser"], "art": "vector-rush-lauf.jpg", "shots": ["vector-rush.jpg", "vector-rush-arena.jpg"]
     },
     {
       "id": "static-below", "color": "#ff7a6b", "focus": "50% 40%", "title": "Static Below", "repo": "mniklas189-png/static-below-releases",
@@ -34,10 +34,10 @@
       "tags": ["Taktik-Shooter", "Einsätze"], "art": "duty-of-care.jpg"
     },
     {
-      "id": "greyline", "color": "#a5cdc7", "focus": "80% 30%", "title": "Greyline", "repo": "betterplayer1234f-boop/Greyline",
+      "id": "greyline", "color": "#a5cdc7", "focus": "58% 40%", "title": "Greyline", "repo": "betterplayer1234f-boop/Greyline",
       "about": "Ein Zug mit 116 Menschen steht vor dem Westtunnel, und der Stellwerker antwortet nicht mehr. Folge der Strecke und bring die Fahrgäste raus.",
       "tags": ["Story-Shooter", "Koop"], "format": "greyline", "platforms": ["linux"],
-      "exec": { "linux": "Greyline.sh" }, "adopt": { "ini": "$CONFIG/greyline-launcher/settings.ini", "key": "InstallFolder" }, "art": "greyline.jpg"
+      "exec": { "linux": "Greyline.sh" }, "adopt": { "ini": "$CONFIG/greyline-launcher/settings.ini", "key": "InstallFolder" }, "art": "greyline-station.jpg", "shots": ["greyline.jpg"]
     },
     {
       "id": "ashline", "color": "#f3c57f", "focus": "80% 25%", "title": "ASHLINE", "repo": "betterplayer1234f-boop/ashline",
@@ -48,22 +48,22 @@
     {
       "id": "doomsday-trainer", "kind": "app", "color": "#e9e6df", "title": "Doomsday Trainer", "repo": "mniklas189-png/doomsday-trainer", "web": "https://mniklas189-png.github.io/doomsday-trainer/",
       "about": "Lerne, zu jedem Datum den Wochentag im Kopf auszurechnen. Mit Stoppuhr, Rechenweg und Statistik.",
-      "tags": ["Kopfrechnen", "Browser"], "icon": "doomsday-trainer.png"
+      "tags": ["Kopfrechnen", "Browser"], "icon": "doomsday-trainer.png", "shot": "doomsday-trainer.jpg"
     },
     {
       "id": "local-ally", "kind": "app", "color": "#9cc3ea", "title": "Local Ally", "repo": "mniklas189-png/local-ally-releases", "older": true,
       "about": "Sprachassistent, der komplett auf deinem PC läuft. Öffnet Programme, stellt Timer, diktiert und führt eigene Befehle aus, auf Deutsch und Englisch.",
-      "tags": ["Sprachassistent", "Offline"], "exec": { "linux": "LocalAlly", "win32": "LocalAlly.exe" }, "icon": "local-ally.png"
+      "tags": ["Sprachassistent", "Offline"], "exec": { "linux": "LocalAlly", "win32": "LocalAlly.exe" }, "icon": "local-ally.png", "shot": "local-ally.jpg"
     },
     {
       "id": "veylo", "kind": "app", "color": "#7fd8ee", "title": "Veylo", "repo": "mniklas189-png/veylo-releases", "platforms": ["linux"], "setup": ["win32"],
       "about": "Leichter, stromsparender Browser mit eingebautem Schutz vor Werbung und Trackern.",
-      "tags": ["Browser", "Werbeblocker"], "asset": "^veylo-linux-x64\\.tar\\.gz$", "exec": { "linux": "veylo" }, "icon": "veylo.png"
+      "tags": ["Browser", "Werbeblocker"], "asset": "^veylo-linux-x64\\.tar\\.gz$", "exec": { "linux": "veylo" }, "icon": "veylo.png", "shot": "veylo.jpg"
     },
     {
       "id": "inject", "kind": "app", "color": "#b79bff", "title": "Inject", "repo": "mniklas189-png/inject-releases", "windowsOnly": true, "setup": ["win32"],
       "about": "Client für Minecraft Java mit HUD, Effekten und vielen Modulen. Aktualisiert sich selbst, auch als Fabric-Mod erhältlich.",
-      "tags": ["Minecraft", "Client"], "icon": "inject.png"
+      "tags": ["Minecraft", "Client"], "icon": "inject.png", "art": "inject.jpg", "focus": "50% 60%", "shots": ["inject-schlag.jpg", "inject-menue.jpg"]
     }
   ]
 }

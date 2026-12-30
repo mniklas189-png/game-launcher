@@ -13,7 +13,7 @@ const { UserError, fail, exists, readJson, writeJson, writeFile, inside, walk, e
 const GAME_TOPICS = new Set(['game', 'games', 'spiel', 'videogame', 'video-game', 'browser-game']);
 const DAY = 86400e3, HOUR = 3600e3;
 const SELF = 'mniklas189-png/game-launcher';
-const DEFAULTS = { library: path.join(os.homedir(), 'Games', 'Game Launcher'), autoUpdate: false, useLogin: true, hidden: [], added: [] };
+const DEFAULTS = { library: path.join(os.homedir(), 'Games', 'Game Launcher'), autoUpdate: false, useLogin: true, hidden: [], added: [], pictures: {}, ownPictures: {} };
 const pretty = (name) => name.replace(/[-_](releases?|game|downloads?)$/i, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -216,8 +216,8 @@ class Library extends EventEmitter {
   /** Freiwillige Angaben aus der game.json eines Repos. Nur bekannte Felder werden übernommen. */
   async meta(r) {
     const raw = await this.gh.file(r.full_name, 'game.json');
-    let m; try { m = JSON.parse(raw); } catch { return {}; }
-    if (!m || typeof m !== 'object') return {};
+    let m; try { m = JSON.parse(raw); } catch { /* ohne game.json reicht das Bild aus der README */ }
+    if (!m || typeof m !== 'object') m = {};
     const out = {};
     if (m.kind === 'app') out.kind = 'app';
     if (typeof m.color === 'string' && /^#[0-9a-f]{6}$/i.test(m.color)) out.color = m.color;
@@ -228,12 +228,23 @@ class Library extends EventEmitter {
     if (m.windowsOnly === true) out.windowsOnly = true;
     if (m.exec && typeof m.exec === 'object') out.exec = Object.fromEntries(Object.entries(m.exec).filter(([, v]) => typeof v === 'string'));
     if (typeof m.web === 'string' && /^https:\/\//.test(m.web)) out.web = m.web;
-    if (typeof m.cover === 'string' && /^[\w./ -]+\.(jpe?g|png|webp)$/i.test(m.cover) && !m.cover.includes('..')) {
-      const file = path.join(this.config, 'covers', slug(r.full_name) + path.extname(m.cover).toLowerCase());
-      const img = await this.gh.file(r.full_name, m.cover.split('/').map(encodeURIComponent).join('/'));
-      if (img && img.length < 15e6) { await writeFile(file, img); out.cover = file; } else if (await exists(file)) out.cover = file;
-    }
+    const cover = await this.cover(r, m.cover);
+    if (cover) out.cover = cover;
     return out;
+  }
+
+  /** Lädt das Bild eines Repos: das aus der game.json, sonst das erste eigene Bild aus der README. */
+  async cover(r, name) {
+    const fine = (s) => typeof s === 'string' && /^[\w./ -]+\.(jpe?g|png|webp)$/i.test(s) && !s.includes('..');
+    if (name === undefined) {
+      const text = String(await this.gh.file(r.full_name, 'README.md') ?? '');
+      name = [...text.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img[^>]+src=["']([^"']+)/gi)].map((x) => (x[1] ?? x[2]).replace(/^\.?\//, '')).find((s) => fine(s) && !/icon|logo|badge/i.test(s));
+    }
+    if (!fine(name)) return null;
+    const file = path.join(this.config, 'covers', slug(r.full_name) + path.extname(name).toLowerCase());
+    const img = await this.gh.file(r.full_name, name.split('/').map(encodeURIComponent).join('/'));
+    if (img && img.length < 15e6) { await writeFile(file, img); return file; }
+    return await exists(file) ? file : null;
   }
 
   // ---------------------------------------------------------------- Ansicht für die Oberfläche
@@ -256,7 +267,8 @@ class Library extends EventEmitter {
     let size = null;
     if (canGet && (status === 'missing' || status === 'update')) size = g.format ? blocks.cost(g.next, s?.manifest) : g.assets.reduce((n, a) => n + a.size, 0);
     return {
-      id: g.id, kind: g.kind === 'app' ? 'app' : 'game', color: g.color ?? null, focus: g.focus ?? null, icon: g.icon ? expand(g.icon) : null, title: g.title, about: g.about, tags: g.tags, repo: g.repo, art: g.art ?? null, cover: g.cover ? expand(g.cover) : null, web: g.web ?? null,
+      id: g.id, kind: g.kind === 'app' ? 'app' : 'game', color: g.color ?? null, focus: g.focus ?? null, icon: g.icon ? expand(g.icon) : null, title: g.title, about: g.about, tags: g.tags, repo: g.repo, art: g.art ?? null, cover: g.cover ? expand(g.cover) : null, shot: g.shot ? expand(g.shot) : null, shots: (g.shots ?? []).map(expand),
+      own: this.settings.ownPictures[g.id] ?? null, pick: this.settings.pictures[g.id] ?? null, web: g.web ?? null,
       status, size, version: s?.version ?? null, latest: latest ?? null, error: g.error, found: !!g.found, added: !!g.added,
       releaseName: rel?.name || rel?.tag_name || null, notes: rel?.body ?? '', publishedAt: rel?.published_at ?? null, prerelease: !!rel?.prerelease,
       local: !!s?.local, command: !!g.command, adopted: !!s?.adopted, foreign: !!g.external, dir: s && !s.shared ? s.dir : null, canGet,
@@ -443,7 +455,7 @@ class Library extends EventEmitter {
   // ---------------------------------------------------------------- Einstellungen
 
   async set(change) {
-    const allowed = ['library', 'autoUpdate', 'useLogin', 'hidden', 'added'];
+    const allowed = ['library', 'autoUpdate', 'useLogin', 'hidden', 'added', 'pictures', 'ownPictures'];
     for (const [k, v] of Object.entries(change)) if (allowed.includes(k)) this.settings[k] = v;
     await writeJson(path.join(this.config, 'settings.json'), this.settings);
     if ('useLogin' in change) { this.gh.useLogin = this.settings.useLogin; this.gh.tokenJob = null; }

@@ -40,7 +40,7 @@ Eine `game.json` im Hauptordner des Repos:
 }
 ```
 
-Alles darin ist freiwillig. `exec` braucht es nur, wenn das falsche Programm startet. `cover` füllt das ganze Fenster, am besten quer und mindestens 1600 Pixel breit, mit dem Motiv rechts. `color` ist die Farbe der Knöpfe; nimm eine helle, die Schrift darauf ist schwarz. Weitere Felder: `kind` (`"app"` stellt es zu den Programmen), `web` (Adresse eines Browser-Spiels), `asset` (Muster für den Dateinamen), `windowsOnly`.
+Alles darin ist freiwillig. `exec` braucht es nur, wenn das falsche Programm startet. `cover` füllt das ganze Fenster, am besten ein Bild aus dem Spiel, quer und mindestens 1600 Pixel breit, mit dem Motiv rechts. Fehlt die Angabe, nimmt der Launcher das erste Bild aus der README. `color` ist die Farbe für Hinweise und Fortschritt; nimm eine helle. Weitere Felder: `kind` (`"app"` stellt es zu den Programmen), `web` (Adresse eines Browser-Spiels), `asset` (Muster für den Dateinamen), `windowsOnly`.
 
 ## Wie die Spiele aktualisiert werden
 
@@ -54,7 +54,7 @@ Downloads lassen sich anhalten und gehen später an derselben Stelle weiter. Die
 
 ## Eigene Einträge auf diesem Computer
 
-`~/.config/game-launcher/games.json` ergänzt die Liste nur hier. Sie eignet sich für private Spiele (`external`: installiert ein eigener Launcher), für lokale Builds (`local`: ein Ordner) und für Programme, die schon auf dem Computer liegen (`command`: die Startdatei). Bild und Symbol stehen in `cover` und `icon`. In derselben Umgebung liegen Einstellungen, Protokolle und Spielzeiten.
+`~/.config/game-launcher/games.json` ergänzt die Liste nur hier. Sie eignet sich für private Spiele (`external`: installiert ein eigener Launcher), für lokale Builds (`local`: ein Ordner) und für Programme, die schon auf dem Computer liegen (`command`: die Startdatei). Bild und Symbol stehen in `cover` und `icon`, weitere Hintergründe in `shots`, das Fenster eines Programms in `shot`. In derselben Umgebung liegen Einstellungen, Protokolle und Spielzeiten.
 
 ## Entwickeln
 

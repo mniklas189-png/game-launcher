@@ -6,50 +6,69 @@
   <title>Game Launcher</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <div class="tabs" role="tablist" aria-label="Bereich"><button role="tab" data-kind="game"></button><button role="tab" data-kind="app"></button></div>
-    <button id="update-all" class="pill" hidden></button>
-    <button id="restart" class="pill" hidden></button>
-    <button id="refresh" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4.5v5h5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 19.5v-5h-5"/></svg><span></span></button>
-    <button id="open-settings" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Einstellungen</span></button>
-  </header>
-  <main id="main" tabindex="-1">
-    <div class="first">
-      <div id="art" aria-hidden="true"></div>
-      <div id="hero"></div>
-      <div class="shelf">
-        <button class="go prev" aria-label="Zurück blättern" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div id="list"></div>
-        <button class="go next" aria-label="Weiter blättern" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <div id="info"></div>
-  </main>
-  <div id="toast" role="status" aria-live="polite"></div>
+<body data-view="home">
+  <div id="drag"></div>
+  <div id="art" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
 
-  <dialog id="settings" aria-labelledby="settings-title">
-    <h2 id="settings-title">Einstellungen</h2>
-    <label class="check"><input type="checkbox" id="auto"><span>Automatisch aktualisieren<small>Beim Start und alle 30 Minuten. Was gerade läuft, wird nicht angefasst.</small></span></label>
-    <label class="check"><input type="checkbox" id="login"><span>GitHub-Login dieses Computers verwenden<small>Nur nötig für private Spiele. Nutzt das Programm „gh“, falls es angemeldet ist.</small></span></label>
-    <section>
-      <h3>Ordner für neue Downloads</h3>
-      <div class="row"><code id="library"></code><button id="pick" class="quiet">Ändern</button></div>
+  <main id="home" class="view" tabindex="-1">
+    <section class="first">
+      <div id="hero"></div>
+      <button id="jump"><span></span></button>
     </section>
-    <section>
-      <h3>Von GitHub hinzufügen</h3>
-      <p>Neue Spiele aus deinem Konto erscheinen von selbst. Spiele von anderen fügst du hier hinzu.</p>
-      <form id="add" class="row"><input id="repo" type="text" placeholder="name/mein-spiel" aria-label="GitHub-Repo" spellcheck="false" autocomplete="off"><button class="quiet">Hinzufügen</button></form>
-      <p id="add-error" class="bad" role="alert"></p>
-      <ul id="others"></ul>
-    </section>
-    <section id="hidden-box"><h3>Ausgeblendet</h3><ul id="hidden"></ul></section>
-    <div class="end"><span id="ver"></span><button id="close" class="primary">Fertig</button></div>
-  </dialog>
+    <section id="info"></section>
+  </main>
+
+  <main id="library" class="view" tabindex="-1" inert>
+    <div class="bar-top">
+      <h1>Bibliothek</h1>
+      <div class="seg" id="filter" role="group" aria-label="Filter"></div>
+    </div>
+    <div class="bar-top second">
+      <div class="seg small" id="sort" role="group" aria-label="Sortierung"></div>
+      <div class="seg small icons" id="mode" role="group" aria-label="Darstellung"></div>
+      <button id="plus" class="chip">Hinzufügen</button>
+    </div>
+    <div class="scroll"><div id="grid"></div><p id="none" hidden></p></div>
+  </main>
+
+  <main id="settings" class="view" tabindex="-1" inert>
+    <div class="bar-top"><h1>Einstellungen</h1></div>
+    <div class="scroll"><div class="cards">
+      <section class="card">
+        <label class="check"><input type="checkbox" id="auto"><span>Automatisch aktualisieren<small>Beim Start und alle 30 Minuten. Was gerade läuft, wird nicht angefasst.</small></span></label>
+        <label class="check"><input type="checkbox" id="login"><span>GitHub-Login dieses Computers verwenden<small>Nur nötig für private Spiele. Nutzt das Programm „gh“, falls es angemeldet ist.</small></span></label>
+      </section>
+      <section class="card">
+        <h2>Ordner für neue Downloads</h2>
+        <div class="row"><code id="folder"></code><button id="pick" class="chip">Ändern</button></div>
+      </section>
+      <section class="card">
+        <h2>Von GitHub hinzufügen</h2>
+        <p>Neue Spiele aus deinem Konto erscheinen von selbst. Spiele von anderen fügst du hier hinzu.</p>
+        <form id="add" class="row"><input id="repo" type="text" placeholder="name/mein-spiel" aria-label="GitHub-Repo" spellcheck="false" autocomplete="off"><button class="chip">Hinzufügen</button></form>
+        <p id="add-error" class="bad" role="alert"></p>
+        <ul id="others"></ul>
+      </section>
+      <section class="card" id="hidden-box"><h2>Ausgeblendet</h2><ul id="hidden"></ul></section>
+      <p id="ver"></p>
+    </div></div>
+  </main>
+
+  <header>
+    <div id="find" class="pill"><input type="text" id="query" placeholder="Suchen" aria-label="Spiele und Programme suchen" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits"><div id="hits" role="listbox" aria-label="Treffer"></div></div>
+    <div id="dots" class="pill" role="group" aria-label="Schnellauswahl"></div>
+    <button id="update-all" class="pill go" hidden></button>
+    <button id="restart" class="pill go" hidden></button>
+    <div id="window" class="pill"></div>
+  </header>
+
+  <nav id="rail" class="pill" aria-label="Bereiche"><i id="here"></i></nav>
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <dialog id="ask" aria-labelledby="ask-title">
     <h2 id="ask-title"></h2><p id="ask-text"></p>
-    <div class="end"><button id="ask-no" class="quiet">Abbrechen</button><button id="ask-yes" class="primary"></button></div>
+    <div class="end"><button id="ask-no" class="chip">Abbrechen</button><button id="ask-yes" class="main"></button></div>
   </dialog>
   <script src="app.js"></script>
 </body>

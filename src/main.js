@@ -38,6 +38,22 @@ const actions = {
   add: (repo) => lib.add(repo),
   drop: (id) => lib.drop(id),
   setting: (name, value) => { if (name === 'autoUpdate' || name === 'useLogin') return lib.set({ [name]: !!value }); },
+  // Hintergrund eines Spiels: eines der vorhandenen Bilder, ein eigenes oder wieder der Standard
+  picture: async (id, value) => {
+    const g = lib.view(lib.get(id)), { [id]: _, ...rest } = lib.settings.pictures;
+    if (value === null) return lib.set({ pictures: rest });
+    if ([g.art, g.cover, g.own, ...g.shots].includes(value) && value) return lib.set({ pictures: { ...rest, [id]: value } });
+  },
+  ownPicture: async (id) => {
+    const g = lib.get(id), r = await dialog.showOpenDialog(win, { title: `Bild für ${g.title}`, properties: ['openFile'], filters: [{ name: 'Bilder', extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });
+    if (r.canceled) return;
+    const file = path.join(config, 'bilder', `eigen-${g.id}-${Date.now()}${path.extname(r.filePaths[0]).toLowerCase()}`), old = lib.settings.ownPictures[id];
+    await fsp.mkdir(path.dirname(file), { recursive: true });
+    await fsp.copyFile(r.filePaths[0], file);
+    await lib.set({ ownPictures: { ...lib.settings.ownPictures, [id]: file }, pictures: { ...lib.settings.pictures, [id]: file } });
+    if (old) await fsp.rm(old, { force: true });
+  },
+  minimize: () => win.minimize(), maximize: () => { if (win.isMaximized()) win.unmaximize(); else win.maximize(); }, close: () => win.close(),
   library: async () => {
     if (lib.jobs.length) throw new Error('Bitte warte, bis alle Downloads fertig sind.');
     const r = await dialog.showOpenDialog(win, { title: 'Ordner für neue Spiele', defaultPath: lib.settings.library, properties: ['openDirectory', 'createDirectory'] });
@@ -63,7 +79,7 @@ ipcMain.handle('do', async (e, name, ...args) => {
 
 function open() {
   win = new BrowserWindow({
-    width: 1280, height: 820, minWidth: 820, minHeight: 560, show: false, backgroundColor: '#0f1012', title: 'Game Launcher',
+    width: 1280, height: 820, minWidth: 820, minHeight: 560, show: false, frame: false, backgroundColor: '#0b0c0e', title: 'Game Launcher',
     icon: path.join(__dirname, '../assets/icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });

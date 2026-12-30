@@ -50,6 +50,23 @@ test('findet ein neues Spiel von selbst, lässt andere Programme weg und nimmt g
   assert.deepEqual(lib.others.map((o) => o.repo), ['ich/browser']);
 });
 
+test('nimmt das Bild aus der game.json, sonst das erste echte aus der README, und merkt sich den gewählten Hintergrund', async (t) => {
+  const { hub, lib, make } = await setup(t);
+  const readme = '# Spiel\n![Status](https://img.shields.io/x.png)\n![Logo](docs/logo.png)\n<img width="600" src="./docs/im spiel.jpg">\n![Zwei](docs/zwei.png)';
+  hub.repo('ich/mit-readme', { files: { 'README.md': readme, 'docs/im spiel.jpg': 'BILD', 'docs/logo.png': 'LOGO', 'docs/zwei.png': 'ZWEI' } }); hub.release('ich/mit-readme', 'v1', { 'a-linux.zip': unity('1') });
+  hub.repo('ich/mit-beidem', { files: { 'README.md': readme, 'game.json': '{"cover":"titel.png"}', 'titel.png': 'TITEL' } }); hub.release('ich/mit-beidem', 'v1', { 'b-linux.zip': unity('2') });
+  hub.repo('ich/ohne-bild', { files: { 'README.md': '![x](../../geheim.png) nur Text' } }); hub.release('ich/ohne-bild', 'v1', { 'c-linux.zip': unity('3') });
+  await lib.refresh({ force: true });
+  const see = (id, l = lib) => l.view(l.get(id));
+  assert.equal(await read(see('mit-readme').cover), 'BILD');
+  assert.equal(await read(see('mit-beidem').cover), 'TITEL');
+  assert.equal(see('ohne-bild').cover, null);
+  await lib.set({ pictures: { 'mit-readme': '/bilder/eigen.png' }, ownPictures: { 'mit-readme': '/bilder/eigen.png' } });
+  const later = await make();
+  assert.equal(see('mit-readme', later).pick, '/bilder/eigen.png');
+  assert.equal(see('mit-beidem', later).pick, null);
+});
+
 test('findet das erste Release eines schon bekannten Repos, auch wenn eine Prüfung vorher scheiterte', async (t) => {
   const { hub, lib } = await setup(t);
   hub.repo('ich/spaet');
