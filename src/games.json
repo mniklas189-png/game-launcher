@@ -46,6 +46,17 @@
       "exec": { "linux": "Ashline.sh" }, "adopt": { "dir": "~/Games/ASHLINE/game" }, "art": "ashline.jpg"
     },
     {
+      "id": "self-check-in", "color": "#f0b46a", "focus": "60% 50%", "title": "Self Check-In", "repo": "betterplayer1234f-boop/self-check-in",
+      "about": "Die Nacht vor Heiligabend: Ihr fahrt durch den Schnee zu einer gemieteten Hütte. Der Gastgeber sagte, er wäre nicht da.",
+      "tags": ["Horror", "Koop zu zweit"], "platforms": ["linux"], "art": "self-check-in.jpg", "shots": ["self-check-in-menue.jpg"]
+    },
+    {
+      "id": "graz-hbf", "color": "#ffb45e", "focus": "60% 40%", "title": "GRAZ HBF", "repo": "betterplayer1234f-boop/GRAZ-HBF",
+      "about": "Krampusnacht am Grazer Hauptbahnhof. Der letzte Zug ist weg, dann gehen die Lichter aus.",
+      "tags": ["Horror", "Koop zu zweit", "Beta"], "platforms": ["linux"],
+      "exec": { "linux": "GrazHbf.sh" }, "art": "graz-hbf.jpg", "shots": ["graz-hbf-halle.jpg"]
+    },
+    {
       "id": "doomsday-trainer", "kind": "app", "color": "#e9e6df", "title": "Doomsday Trainer", "repo": "mniklas189-png/doomsday-trainer", "web": "https://mniklas189-png.github.io/doomsday-trainer/",
       "about": "Lerne, zu jedem Datum den Wochentag im Kopf auszurechnen. Mit Stoppuhr, Rechenweg und Statistik.",
       "tags": ["Kopfrechnen", "Browser"], "icon": "doomsday-trainer.png", "shot": "doomsday-trainer.jpg"
